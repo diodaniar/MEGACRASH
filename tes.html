@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> MEGA CRASH BY DIO</title>
+  <style>
+    :root{
+      --bg:#05060a;
+      --panel:#0b0d14;
+      --panel2:#090a10;
+      --text:#e9edf7;
+      --muted:#9aa4b2;
+      --red:#ff2d55;
+      --red2:#ff3b6a;
+      --glow: 0 0 18px rgba(255,45,85,.55), 0 0 48px rgba(255,45,85,.20);
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.55);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 50% -200px, rgba(255,45,85,.18), transparent 60%),
+                  radial-gradient(900px 600px at 10% 20%, rgba(130,90,255,.12), transparent 55%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(0,200,255,.08), transparent 55%),
+                  var(--bg);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:18px 12px 90px;
+    }
+    .phone{
+      width:min(420px, 100%);
+      background: linear-gradient(180deg, rgba(255,45,85,.06), transparent 18%),
+                  linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00)),
+                  var(--panel2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 720px;
+    }
+
+    .topMedia{ padding:14px 14px 0; }
+    .mediaCard{
+      background:#0b0c12;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.06);
+      overflow:hidden;
+      position:relative;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    }
+    .mediaCard::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius:18px;
+      border: 2px solid rgba(255,45,85,.22);
+      pointer-events:none;
+      filter: drop-shadow(0 0 14px rgba(255,45,85,.35));
+    }
+    video{
+      display:block;
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      background:#0b0c12;
+    }
+
+    .content{ padding:14px; padding-bottom: 96px; } /* space for bottom sender bar */
+
+    .segRow{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .segBtn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 10px;
+      border-radius:16px;
+      font-weight:800;
+      letter-spacing:.6px;
+      border:1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.02);
+      color: var(--text);
+      cursor:pointer;
+      transition:.15s transform, .15s box-shadow, .15s border-color, .15s background;
+      user-select:none;
+    }
+    .segBtn.active{
+      border-color: rgba(255,45,85,.55);
+      background: rgba(255,45,85,.08);
+      box-shadow: var(--glow);
+      color: #ffd7df;
+    }
+    .segBtn:active{ transform:scale(.98); }
+
+    .label{
+      margin:18px 2px 8px;
+      font-weight:900;
+      letter-spacing:1px;
+      color:#f2f4ff;
+      opacity:.92;
+    }
+    .inputWrap{
+      border-radius:18px;
+      border: 1px solid rgba(255,45,85,.25);
+      background: rgba(0,0,0,.25);
+      padding:10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      transition:.15s border-color, .15s box-shadow;
+    }
+    .inputWrap:focus-within{
+      border-color: rgba(255,45,85,.55);
+      box-shadow: var(--glow);
+    }
+    .prefix{
+      color: var(--muted);
+      font-weight:800;
+      opacity:.95;
+      letter-spacing:.3px;
+      white-space:nowrap;
+    }
+    input{
+      width:100%;
+      background:transparent;
+      border:none;
+      outline:none;
+      color:var(--text);
+      font-size:16px;
+      letter-spacing:.4px;
+    }
+
+    select{
+      width:100%;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.07);
+      color: var(--text);
+      padding:12px 12px;
+      border-radius: 16px;
+      outline:none;
+      appearance:none;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    .selectWrap{ position:relative; }
+    .selectWrap::after{
+      content:"▾";
+      position:absolute;
+      right:14px;
+      top:50%;
+      transform:translateY(-50%);
+      color: rgba(255,45,85,.85);
+      pointer-events:none;
+      font-size:14px;
+      text-shadow: 0 0 14px rgba(255,45,85,.35);
+    }
+
+    .cta{
+      margin-top:16px;
+      width:100%;
+      border:none;
+      border-radius:20px;
+      padding:16px 14px;
+      font-weight:950;
+      letter-spacing:1px;
+      color:#12040a;
+      background: linear-gradient(180deg, var(--red2), var(--red));
+      box-shadow: var(--glow);
+      cursor:pointer;
+      transition:.15s transform, .15s filter;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+    .cta:active{ transform: scale(.985); filter: brightness(.98); }
+    .cta[disabled]{ opacity:.55; cursor:not-allowed; box-shadow:none; }
+
+    /* SINGLE bottom bar: SENDER */
+    .senderBar{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:80px;
+      background: rgba(0,0,0,.55);
+      border-top: 1px solid rgba(255,255,255,.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 12px 14px;
+      backdrop-filter: blur(10px);
+    }
+    .senderBtn{
+      width: calc(100% - 12px);
+      max-width: 380px;
+      border:none;
+      border-radius: 22px;
+      padding:14px 14px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-weight:950;
+      letter-spacing:1px;
+      color:#12040a;
+      background: linear-gradient(180deg, var(--red2), var(--red));
+      box-shadow: var(--glow);
+      user-select:none;
+    }
+    .senderBtn:active{ transform: scale(.99); }
+
+    /* screens */
+    .screen{ display:none; }
+    .screen.active{ display:block; }
+
+    /* header for sender screen */
+    .headerRow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 14px 0;
+    }
+    .backBtn{
+      border:none;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+    }
+    .title{
+      font-weight:950;
+      letter-spacing:1px;
+      opacity:.95;
+    }
+    .sub{
+      padding: 8px 14px 0;
+      color: rgba(154,164,178,.95);
+      font-size: 13px;
+      line-height:1.45;
+    }
+    .note{
+      margin-top:10px;
+      font-size:12px;
+      color: rgba(154,164,178,.92);
+      line-height:1.45;
+    }
+
+    /* modal */
+    .modalBackdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+    .modal{
+      width:min(420px, 100%);
+      background: linear-gradient(180deg, rgba(255,45,85,.08), rgba(0,0,0,.15)), #0b0d14;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.65);
+      overflow:hidden;
+    }
+    .modalHeader{
+      padding:14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .modalTitle{ font-weight:950; letter-spacing:1px; }
+    .closeBtn{
+      border:none;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+    }
+    .modalBody{ padding:16px; }
+    .kv{
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.35;
+      margin-bottom:10px;
+    }
+    .progressOuter{
+      height:12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.06);
+      overflow:hidden;
+    }
+    .progressInner{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(255,45,85,.65), rgba(255,45,85,1));
+      box-shadow: 0 0 18px rgba(255,45,85,.35);
+      transition: width .25s ease;
+    }
+    .statusLine{
+      margin-top:10px;
+      display:flex;
+      justify-content:space-between;
+      color: rgba(233,237,247,.85);
+      font-size:13px;
+    }
+    .pill{
+      display:none;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border: 1px solid rgba(255,45,85,.35);
+      background: rgba(255,45,85,.08);
+      color: #ffd7df;
+      font-weight:950;
+      letter-spacing:.5px;
+      margin-top:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone" role="application" aria-label="MEGA CRASH BY DIO">
+    <!-- SCREEN 1: MAIN -->
+    <div class="screen active" id="screenMain">
+      <div class="topMedia">
+        <div class="mediaCard">
+          <video src="anime.mp4" autoplay muted loop playsinline></video>
+        </div>
+
+        <div class="segRow">
+          <button class="segBtn active" id="btnNomor" type="button"><span>📱</span> BUG NOMOR</button>
+          <button class="segBtn" id="btnGroup" type="button"><span>👥</span> BUG GROUP</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="label" id="targetLabel">NOMOR TARGET</div>
+        <div class="inputWrap">
+          <div class="prefix" id="prefixLabel">+62</div>
+          <input id="targetInput" inputmode="numeric" placeholder="xxxxxxxxxx" maxlength="16" />
+        </div>
+
+        <div class="label">FITUR BUG</div>
+        <div class="selectWrap">
+          <select id="bugSelect">
+            <option value="Invisible FC iOS">INVISIBLE FC IOS</option>
+            <option value="INVISIBLE FC">INVISIBLE FC ANDROID</option>
+            <option value="MEGA CRASH">MEGA CRASH</option>
+            <option value="BLANK HARD">BLANK HARD</option>
+          </select>
+        </div>
+
+        <button class="cta" id="sendBtn" type="button">🚀 SEND BUG</button>
+
+        <div class="note">
+          
+        </div>
+      </div>
+
+      <!-- Bottom bar ONLY: SENDER -->
+      <div class="senderBar">
+        <button class="senderBtn" id="openSender" type="button">🟢 PASANG SENDER</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: SENDER -->
+    <div class="screen" id="screenSender">
+      <div class="headerRow">
+        <button class="backBtn" id="backToMain" type="button">←</button>
+        <div class="title"></div>
+      </div>
+      <div class="sub">
+        
+      </div>
+
+      <div class="content">
+        <div class="label">NOMOR SENDER</div>
+        <div class="inputWrap">
+          <div class="prefix">+62</div>
+          <input id="senderNumber" inputmode="numeric" placeholder="xxxxxxxxxx" maxlength="13" />
+        </div>
+
+        <div class="label">NAMA AKUN WHATSAPP </div>
+        <div class="inputWrap">
+          <div class="prefix">Aa</div>
+          <input id="senderName" placeholder="Misal: dio/admin" maxlength="24" />
+        </div>
+
+        <button class="cta" id="installSenderBtn" type="button">⚙️ PASANG SENDER</button>
+
+        <div class="pill" id="senderDonePill">✅ BERHASIL PASANG SENDER</div>
+
+        <div class="note">
+          
+        </div>
+      </div>
+
+      <div class="senderBar">
+        <button class="senderBtn" type="button" id="senderBarStay">🟢 SENDER (WhatsApp)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROSES -->
+  <div class="modalBackdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Process simulator">
+      <div class="modalHeader">
+        <div class="modalTitle" id="modalTitle">PROSES</div>
+        <button class="closeBtn" id="closeModal" type="button">Tutup</button>
+      </div>
+      <div class="modalBody">
+        <div class="kv" id="kvInfo"></div>
+
+        <div class="progressOuter">
+          <div class="progressInner" id="progress"></div>
+        </div>
+
+        <div class="statusLine">
+          <div id="statusText">Menunggu…</div>
+          <div id="pct">0%</div>
+        </div>
+
+        <div class="pill" id="modalDonePill">✅ PROSES SELESAI</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const screenMain = document.getElementById('screenMain');
+    const screenSender = document.getElementById('screenSender');
+
+    const openSender = document.getElementById('openSender');
+    const backToMain = document.getElementById('backToMain');
+    const senderBarStay = document.getElementById('senderBarStay');
+
+    const btnNomor = document.getElementById('btnNomor');
+    const btnGroup = document.getElementById('btnGroup');
+    const prefixLabel = document.getElementById('prefixLabel');
+    const targetLabel = document.getElementById('targetLabel');
+    const targetInput = document.getElementById('targetInput');
+    const bugSelect = document.getElementById('bugSelect');
+    const sendBtn = document.getElementById('sendBtn');
+
+    const senderNumber = document.getElementById('senderNumber');
+    const senderName = document.getElementById('senderName');
+    const installSenderBtn = document.getElementById('installSenderBtn');
+    const senderDonePill = document.getElementById('senderDonePill');
+
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const kvInfo = document.getElementById('kvInfo');
+    const progress = document.getElementById('progress');
+    const statusText = document.getElementById('statusText');
+    const pct = document.getElementById('pct');
+    const modalDonePill = document.getElementById('modalDonePill');
+
+    let mode = 'nomor';
+    let timer = null;
+
+    // Navigation
+    function showScreen(which){
+      screenMain.classList.toggle('active', which === 'main');
+      screenSender.classList.toggle('active', which === 'sender');
+    }
+
+    openSender.addEventListener('click', () => {
+      showScreen('sender');
+      // auto focus
+      setTimeout(()=> senderNumber.focus(), 80);
+    });
+    backToMain.addEventListener('click', () => showScreen('main'));
+    senderBarStay.addEventListener('click', () => {
+      // already on sender, do nothing
+      senderNumber.focus();
+    });
+
+    // Mode UI
+    function setMode(next){
+      mode = next;
+      btnNomor.classList.toggle('active', mode === 'nomor');
+      btnGroup.classList.toggle('active', mode === 'group');
+
+      if(mode === 'nomor'){
+        targetLabel.textContent = 'NOMOR TARGET';
+        prefixLabel.textContent = '+62';
+        targetInput.placeholder = 'xxxxxxxxxx';
+        targetInput.inputMode = 'numeric';
+      }else{
+        targetLabel.textContent = 'GROUP TARGET';
+        prefixLabel.textContent = '#';
+        targetInput.placeholder = 'Nama / ID Group';
+        targetInput.inputMode = 'text';
+      }
+      targetInput.value = '';
+    }
+
+    btnNomor.addEventListener('click', () => setMode('nomor'));
+    btnGroup.addEventListener('click', () => setMode('group'));
+
+    // Modal controls
+    function openModal(){
+      modal.style.display = 'flex';
+    }
+    function closeModalFn(){
+      modal.style.display = 'none';
+      if(timer){ clearInterval(timer); timer = null; }
+    }
+    closeModal.addEventListener('click', closeModalFn);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModalFn(); });
+
+    // Helpers
+    function normalizeIndoNumber(raw){
+      const digits = (raw || '').trim().replace(/\D/g,'');
+      if(!digits) return '';
+      // remove leading 62 if user typed it
+      const cleaned = digits.replace(/^62/,'');
+      return '+62' + cleaned;
+    }
+
+    // Generic simulated process
+    function runProcess({title, info, onDone}){
+      modalTitle.textContent = title;
+      kvInfo.textContent = info;
+
+      progress.style.width = '0%';
+      pct.textContent = '0%';
+      statusText.textContent = 'Mulai proses…';
+      modalDonePill.style.display = 'none';
+
+      openModal();
+
+      const steps = [
+        'Validasi…',
+        'Menyiapkan…',
+        'Memproses…',
+        'Finalisasi…'
+      ];
+
+      let p = 0;
+      let stepIndex = 0;
+
+      if(timer){ clearInterval(timer); timer = null; }
+
+      timer = setInterval(() => {
+        const inc = Math.floor(Math.random() * 7) + 5; // 5..11
+        p = Math.min(100, p + inc);
+
+        if(p > 25) stepIndex = 1;
+        if(p > 55) stepIndex = 2;
+        if(p > 85) stepIndex = 3;
+
+        progress.style.width = p + '%';
+        pct.textContent = p + '%';
+        statusText.textContent = steps[stepIndex];
+
+        if(p >= 100){
+          clearInterval(timer);
+          timer = null;
+          statusText.textContent = 'Selesai.';
+          modalDonePill.style.display = 'inline-flex';
+          setTimeout(() => {
+            closeModalFn();
+            onDone?.();
+          }, 450);
+        }
+      }, 260);
+    }
+
+    // Main "send"  (UI only)
+    sendBtn.addEventListener('click', () => {
+      const raw = targetInput.value;
+      const target = (mode === 'nomor') ? normalizeIndoNumber(raw) : (raw || '').trim();
+
+      if(!target){
+        alert('Target masih kosong.');
+        return;
+      }
+      if(mode === 'nomor' && target.length < 10){
+        alert('Nomor terlalu pendek.');
+        return;
+      }
+
+      runProcess({
+        title: 'PROSES',
+        info: `Mode: ${mode.toUpperCase()} • Target: ${target} • : ${bugSelect.value}`,
+        onDone: () => {
+          // nothing destructive; just a toast-like alert
+          alert('');
+        }
+      });
+    });
+
+    // Install sender 
+    installSenderBtn.addEventListener('click', () => {
+      senderDonePill.style.display = 'none';
+
+      const num = normalizeIndoNumber(senderNumber.value);
+      const name = (senderName.value || '').trim();
+
+      if(!num || num.length < 10){
+        alert('Nomor sender masih kosong / terlalu pendek.');
+        return;
+      }
+
+      runProcess({
+        title: 'PASANG SENDER',
+        info: `Nomor Sender: ${num}` + (name ? ` • Nama: ${name}` : ''),
+        onDone: () => {
+          // show "pasang sender selesai"
+          senderDonePill.style.display = 'inline-flex';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
